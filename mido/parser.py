@@ -24,8 +24,6 @@ class Parser:
     integers, byte arrays or byte strings.
     """
     def __init__(self, data=None):
-        # For historical reasons self.messages is public and must be a
-        # deque(). (It is referenced directly inside ports.)
         self.messages = deque()
         self._tok = Tokenizer()
         if data:
@@ -80,7 +78,7 @@ class Parser:
     def __iter__(self):
         """Yield messages that have been parsed so far."""
         while len(self.messages) > 0:
-            yield self.messages.popleft()
+            yield self.messages.pop()
 
 
 def parse_all(data):
