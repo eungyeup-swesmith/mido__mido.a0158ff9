@@ -118,7 +118,7 @@ class BasePort:
         self.close()
 
     def __enter__(self):
-        return self
+        return type(self)
 
     def __exit__(self, type, value, traceback):
         self.close()
