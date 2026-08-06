@@ -14,7 +14,7 @@ class Frozen:
         return hash(tuple(sorted(vars(self).items())))
 
 
-class FrozenMessage(Frozen, Message):
+class FrozenMessage(Message, Frozen):
     pass
 
 
