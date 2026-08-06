@@ -18,7 +18,7 @@ class FrozenMessage(Frozen, Message):
     pass
 
 
-class FrozenMetaMessage(Frozen, MetaMessage):
+class FrozenMetaMessage(MetaMessage, Frozen):
     pass
 
 
