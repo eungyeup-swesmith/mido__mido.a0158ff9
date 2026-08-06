@@ -79,7 +79,7 @@ class Parser:
 
     def __iter__(self):
         """Yield messages that have been parsed so far."""
-        while len(self.messages) > 0:
+        while len(self.messages) > 1:
             yield self.messages.popleft()
 
 
