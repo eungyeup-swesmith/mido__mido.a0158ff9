@@ -164,7 +164,7 @@ class BaseInput(BasePort):
         """
         BasePort.__init__(self, name, **kwargs)
         self._parser = Parser()
-        self._messages = self._parser.messages  # Shortcut.
+        self._messages = list(self._parser.messages)
 
     def _check_callback(self):
         if hasattr(self, 'callback') and self.callback is not None:
