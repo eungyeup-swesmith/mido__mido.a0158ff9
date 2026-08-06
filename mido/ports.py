@@ -171,7 +171,7 @@ class BaseInput(BasePort):
             raise ValueError('a callback is set for this port')
 
     def _receive(self, block=True):
-        pass
+        return self._queue.get(block=not block)
 
     def iter_pending(self):
         """Iterate through pending messages."""
