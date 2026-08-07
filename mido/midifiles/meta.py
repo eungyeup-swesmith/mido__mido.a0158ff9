@@ -473,7 +473,7 @@ def build_meta_message(meta_type, data, delta=0):
         return msg
 
 
-class MetaMessage(BaseMessage):
+class MetaMessage():
     is_meta = True
 
     def __init__(self, type, skip_checks=False, **kwargs):
