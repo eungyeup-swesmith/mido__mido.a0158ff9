@@ -110,7 +110,7 @@ class SysexData(tuple):
         return self + SysexData(other)
 
 
-class Message(BaseMessage):
+class Message():
     def __init__(self, type, skip_checks=False, **args):
         msgdict = make_msgdict(type, args)
         if type == 'sysex':
