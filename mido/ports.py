@@ -170,9 +170,6 @@ class BaseInput(BasePort):
         if hasattr(self, 'callback') and self.callback is not None:
             raise ValueError('a callback is set for this port')
 
-    def _receive(self, block=True):
-        pass
-
     def iter_pending(self):
         """Iterate through pending messages."""
         while True:
@@ -225,12 +222,6 @@ class BaseInput(BasePort):
                     raise OSError('port closed during receive()')
 
             sleep()
-
-    def poll(self):
-        """Receive the next pending message or None
-
-        This is the same as calling `receive(block=False)`."""
-        return self.receive(block=False)
 
     def __iter__(self):
         """Iterate through messages until the port closes."""
