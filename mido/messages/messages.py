@@ -35,20 +35,6 @@ class BaseMessage:
         """
         return sep.join(f'{byte:02X}' for byte in self.bytes())
 
-    def dict(self):
-        """Returns a dictionary containing the attributes of the message.
-
-        Example: {'type': 'sysex', 'data': [1, 2], 'time': 0}
-
-        Sysex data will be returned as a list.
-        """
-        data = vars(self).copy()
-        if data['type'] == 'sysex':
-            # Make sure we return a list instead of a SysexData object.
-            data['data'] = list(data['data'])
-
-        return data
-
     @classmethod
     def from_dict(cls, data):
         """Create a message from a dictionary.
