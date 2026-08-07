@@ -152,10 +152,6 @@ def parse_address(address):
     except ValueError as ve:
         raise ValueError('port number must be an integer') from ve
 
-    # Note: port 0 is not allowed.
-    if not 0 < port < (2**16):
-        raise ValueError('port number out of range')
-
     return (host, port)
 
 
