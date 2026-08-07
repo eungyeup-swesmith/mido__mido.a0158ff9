@@ -476,28 +476,6 @@ def build_meta_message(meta_type, data, delta=0):
 class MetaMessage(BaseMessage):
     is_meta = True
 
-    def __init__(self, type, skip_checks=False, **kwargs):
-        # TODO: handle unknown type?
-
-        spec = _META_SPEC_BY_TYPE[type]
-        self_vars = vars(self)
-        self_vars['type'] = type
-
-        if not skip_checks:
-            for name in kwargs:
-                if name not in spec.settable_attributes:
-                    raise ValueError(
-                        '{} is not a valid argument for this message type'.format(
-                            name))
-
-        for name, value in zip(spec.attributes, spec.defaults):
-            self_vars[name] = value
-        self_vars['time'] = 0
-
-        for name, value in kwargs.items():
-            # Using setattr here because we want type and value checks.
-            self._setattr(name, value)
-
     def copy(self, **overrides):
         """Return a copy of the message
 
