@@ -95,9 +95,9 @@ def check_value(name, value):
 
 
 def check_msgdict(msgdict):
-    spec = SPEC_BY_TYPE.get(msgdict['type'])
     if spec is None:
         raise ValueError('unknown message type {!r}'.format(msgdict['type']))
+    spec = SPEC_BY_TYPE.get(msgdict['type'])
 
     for name, value in msgdict.items():
         if name not in spec['attribute_names']:
