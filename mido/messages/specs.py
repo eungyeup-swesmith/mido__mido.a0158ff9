@@ -76,8 +76,7 @@ def _make_spec_lookups(specs):
         by_type[type_] = spec
 
         if status_byte in CHANNEL_MESSAGES:
-            for channel in range(16):
-                by_status[status_byte | channel] = spec
+            pass
         else:
             by_status[status_byte] = spec
 
