@@ -61,15 +61,4 @@ def str2msg(text):
 
     msg = {}
 
-    for arg in args:
-        name, value = arg.split('=', 1)
-        if name == 'time':
-            value = _parse_time(value)
-        elif name == 'data':
-            value = _parse_data(value)
-        else:
-            value = int(value)
-
-        msg[name] = value
-
     return make_msgdict(type_, msg)
