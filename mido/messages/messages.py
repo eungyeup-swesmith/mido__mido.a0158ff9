@@ -217,10 +217,6 @@ class Message(BaseMessage):
 
     __setattr__ = _setattr
 
-    def bytes(self):
-        """Encode message and return as a list of integers."""
-        return encode_message(vars(self))
-
 
 def parse_string(text):
     """Parse a string of text and return a message.
