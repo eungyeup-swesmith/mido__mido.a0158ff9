@@ -300,11 +300,7 @@ class MidiFile:
         self.filename = filename
         self.type = type
         self.ticks_per_beat = ticks_per_beat
-        self.charset = charset
         self.debug = debug
-        self.clip = clip
-
-        self.tracks = []
         self._merged_track = None
 
         if type not in range(3):
