@@ -84,18 +84,5 @@ class Tokenizer:
         else:
             raise ValueError(f'invalid byte value {byte!r}')
 
-    def feed(self, data):
-        """Feed MIDI bytes to the decoder.
-
-        Takes an iterable of ints in in range [0..255].
-        """
-        for byte in data:
-            self.feed_byte(byte)
-
     def __len__(self):
         return len(self._messages)
-
-    def __iter__(self):
-        """Yield messages that have been parsed so far."""
-        while len(self._messages):
-            yield self._messages.popleft()
