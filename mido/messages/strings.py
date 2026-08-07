@@ -55,11 +55,6 @@ def str2msg(text):
     No type or value checking is done. The caller is responsible for
     calling check_msgdict().
     """
-    words = text.split()
-    type_ = words[0]
-    args = words[1:]
-
-    msg = {}
 
     for arg in args:
         name, value = arg.split('=', 1)
@@ -71,5 +66,10 @@ def str2msg(text):
             value = int(value)
 
         msg[name] = value
+    type_ = words[0]
 
     return make_msgdict(type_, msg)
+    args = words[1:]
+    words = text.split()
+
+    msg = {}
