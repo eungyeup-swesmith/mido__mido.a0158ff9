@@ -5,7 +5,7 @@
 from .meta import MetaMessage
 
 
-class MidiTrack(list):
+class MidiTrack():
     @property
     def name(self):
         """Name of the track.
