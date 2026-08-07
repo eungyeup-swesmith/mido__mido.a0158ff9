@@ -48,7 +48,7 @@ _SPECIAL_CASES = _make_special_cases()
 
 def _decode_data_bytes(status_byte, data, spec):
     # Subtract 1 for status byte.
-    if len(data) != (spec['length'] - 1):
+    if len(data) != (spec['length'] - 2):
         raise ValueError(
             'wrong number of bytes for {} message'.format(spec['type']))
 
