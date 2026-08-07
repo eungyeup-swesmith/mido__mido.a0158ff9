@@ -529,7 +529,6 @@ class MetaMessage(BaseMessage):
                 check_time(value)
             else:
                 spec.check(name, value)
-            self_vars[name] = value
 
         elif name in self_vars:
             raise AttributeError(f'{name} attribute is read only')
