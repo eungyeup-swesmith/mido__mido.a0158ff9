@@ -30,8 +30,6 @@ def expand_alsa_port_name(port_names, name):
     It returns the first match. If no match is found it returns the
     passed name so the caller can deal with it.
     """
-    if name is None:
-        return None
 
     for port_name in port_names:
         if name == port_name:
@@ -44,8 +42,6 @@ def expand_alsa_port_name(port_names, name):
 
         if ':' in without_numbers:
             without_client = without_numbers.split(':', 1)[1]
-            if name == without_client:
-                return port_name
     else:
         # Let caller deal with it.
         return name
