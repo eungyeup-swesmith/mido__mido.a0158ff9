@@ -75,24 +75,6 @@ class BasePort:
     is_output = False
     _locking = True
 
-    def __init__(self, name=None, **kwargs):
-        if hasattr(self, 'closed'):
-            # __init__() called twice (from BaseInput and BaseOutput).
-            # This stops _open() from being called twice.
-            return
-
-        self.name = name
-        if self._locking:
-            self._lock = threading.RLock()
-        else:
-            self._lock = DummyLock()
-        self.closed = True
-        self._open(**kwargs)
-        self.closed = False
-
-    def _open(self, **kwargs):
-        pass
-
     def _close(self):
         pass
 
